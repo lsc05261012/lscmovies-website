@@ -3,8 +3,9 @@ import fs from "fs";
 import path from "path";
 
 const moviesPath = path.join(
-  process.env.HOME || process.env.USERPROFILE || "",
-  "Downloads",
+  __dirname,
+  "..",
+  "data",
   "movies.json"
 );
 
