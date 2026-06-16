@@ -22,9 +22,6 @@ export default async function MoviePage({ params }: { params: Promise<{ id: stri
   const movie = getMovieById(Number(id));
   if (!movie) notFound();
 
-  const idx = movie.id % posterGradients.length;
-  const initial = movie.title.charAt(0);
-
   const ratingStars = Math.round(movie.rating / 2);
   const fullStars = ratingStars;
   const hasHalf = movie.rating % 2 >= 1;
@@ -44,13 +41,13 @@ export default async function MoviePage({ params }: { params: Promise<{ id: stri
       <div className="animate-fade-in-up overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900">
         <div className="grid gap-0 md:grid-cols-5">
           <div className="md:col-span-2">
-            <div
-              className={`relative flex h-80 items-center justify-center bg-gradient-to-br ${posterGradients[idx]} md:h-full`}
-            >
-              <span className="select-none text-9xl font-black tracking-tighter text-white/15">
-                {initial}
-              </span>
-              <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-zinc-900/20" />
+            <div className="relative flex h-80 md:h-full">
+              <img
+                src={movie.poster}
+                alt={movie.title}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/10 to-transparent" />
             </div>
           </div>
 

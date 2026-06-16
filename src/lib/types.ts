@@ -11,4 +11,5 @@ export interface Movie {
   country: string;
   language: string;
   description: string;
+  poster: string;
 }

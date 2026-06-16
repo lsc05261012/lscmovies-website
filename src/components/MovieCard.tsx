@@ -33,15 +33,16 @@ export default function MovieCard({ movie }: { movie: Movie }) {
       className="group block overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-700 hover:shadow-2xl hover:shadow-black/50"
     >
       <div
-        className={`relative flex h-48 items-center justify-center bg-gradient-to-br ${posterGradients[idx]} overflow-hidden`}
+        className={`relative flex h-56 items-center justify-center bg-gradient-to-br ${posterGradients[idx]} overflow-hidden`}
       >
-        <span
-          className="select-none text-7xl font-black tracking-tighter text-white/20 transition-all duration-500 group-hover:scale-110 group-hover:text-white/30"
-        >
-          {initial}
-        </span>
-        <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent" />
-        <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+        <img
+          src={movie.poster}
+          alt={movie.title}
+          className="absolute inset-0 h-full w-full object-cover transition-all duration-500 group-hover:scale-110"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/20 to-transparent" />
+        <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between z-10">
           <span className="rounded-md bg-black/50 px-2 py-0.5 text-xs text-zinc-300 backdrop-blur-sm">
             {movie.year}
           </span>
