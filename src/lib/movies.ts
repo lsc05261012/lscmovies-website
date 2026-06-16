@@ -3,8 +3,8 @@ import fs from "fs";
 import path from "path";
 
 const moviesPath = path.join(
-  __dirname,
-  "..",
+  process.cwd(),
+  "src",
   "data",
   "movies.json"
 );
